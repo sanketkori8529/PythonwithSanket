@@ -6,41 +6,49 @@ import random
 0 for gun
 '''
 
-computer = random.choice([1, -1, 0])
-
 youDict = {"s": 1, "w": -1, "g": 0}
 choiceDict = {1: "Snake", -1: "Water", 0: "Gun"}
 
-youstr = input("Enter your choice (s/w/g): ").lower()
+rounds = int(input("How many rounds do you want to play? "))
 
-if youstr not in youDict:
-    print("Invalid choice!")
-    exit()
+user_score = 0
+comp_score = 0
 
-you = youDict[youstr]
+for r in range(1, rounds + 1):
+    print(f"\n--- Round {r} ---")
+    
+    # Generate a new random choice for the computer in every round
+    computer = random.choice([1, -1, 0])
+    youstr = input("Enter your choice (s/w/g): ").lower()
 
-print("Computer chose:", choiceDict[computer])
+    if youstr not in youDict:
+        print("Invalid choice! Round skipped.")
+        continue
 
-if computer == you:
-    print("It's a draw")
+    you = youDict[youstr]
+    print("Computer chose:", choiceDict[computer])
 
-elif computer == -1 and you == 1:
-    print("You win!")
+    if computer == you:
+        print("It's a draw")
 
-elif computer == -1 and you == 0:
-    print("You lose!")
-    print("Try again")
+    elif (computer == -1 and you == 1) or (computer == 1 and you == 0) or (computer == 0 and you == -1):
+        print("You win this round!")
+        user_score += 1
 
-elif computer == 1 and you == -1:
-    print("You lose!")
-    print("Try again")
+    else:
+        print("You lose this round!")
+        comp_score += 1
 
-elif computer == 1 and you == 0:
-    print("You win!")
+# Final Scoreboard
+print("\n====================")
+print("     GAME OVER      ")
+print("====================")
+print(f"Your Score: {user_score}")
+print(f"Computer Score: {comp_score}")
 
-elif computer == 0 and you == 1:
-    print("You lose!")
-    print("Try again")
-
-elif computer == 0 and you == -1:
-    print("You win!")
+if user_score > comp_score:
+    print("Congratulations! You won the match!")
+elif comp_score > user_score:
+    print("Computer won the match! Better luck next time.")
+else:
+    print("The match ended in a tie!")
